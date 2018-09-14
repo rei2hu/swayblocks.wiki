@@ -12,14 +12,14 @@ To keep things simple, I've decided that you should send JSON to the pipe becaus
 
 Right now, there are 4 actions: `update`, `enable`, `disable`, and `set`.
 
-##### Update
+#### Update
 Sending an `update` action to the pipe will force the block to update.
 
 ```bash
 echo '{"action":"update", "name":"~/.config/swayblocks/scripts/battery"}' > ~/.swayblocks.pipe 
 ```
 
-##### Enable/Disable
+#### Enable/Disable
 Sending an `enable` action to the pipe will set its `:status` to 1, which means it will update itself when its time comes.
 
 ```bash
@@ -28,7 +28,7 @@ echo '{"action":"enable", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.sway
 
 Disable will do the opposite. Do note that this just stops the block from updating and does not remove the block.
 
-##### Set
+#### Set
 `set` is kind of the all powerful action which let's you modify any part of the state of the program. First, I will lay out the general structure of the state of each block (this may look familiar if you're familiar with the [Configuration](https://github.com/rei2hu/swayblocks/wiki/Configuration) section):
 
 ```elixir
@@ -52,3 +52,13 @@ Follow up with a `disable` action and this block won't ever show up again until 
 ```bash
 echo '{"action":"set", "name":"~/.config/swayblocks/scripts/brightness", "key":"click", "value":"~/some/new/click/handling/script}' > ~/.swayblocks.pipe 
 ```
+
+#### Caveats
+One thing to note is that I look for the `button` key to determine whether or not the input is a click, so you can fake clicks by sending json with `name` and `button` keys; for example this will make the bar think the `cmus` block was left clicked.
+
+```bash
+echo '{"button":"1", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.swayblocks.pipe 
+```
+
+Also, lowering the `:left` time for a block won't cause it to update faster because it won't touch the internal timer
+that is used.
