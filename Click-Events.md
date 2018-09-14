@@ -46,4 +46,4 @@ elif [ $BUTTON == 5 ]; then
 fi
 ```
 
-What are these echos? Take a look at the next section to find out.
+What are these echos? Take a look at the [Other Input section](https://github.com/rei2hu/swayblocks/wiki/Other-Input) to find out.
