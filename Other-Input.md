@@ -10,7 +10,7 @@ Here, we create a pipe, make swayblocks take input from it and pipe the original
 
 To keep things simple, I've decided that you should send JSON to the pipe because you'll be sharing it with like the click events. For your JSON input, there are two necessary keys, `action` and `name`.
 
-Right now, there are 4 actions: `update`, `enable`, `disable`, and `set`.
+Right now, there are 4 actions: `update`, `enable`, `disable`, and `set`. Also, sending any valid JSON to the block will make the block update.
 
 #### Update
 Sending an `update` action to the pipe will force the block to update.
@@ -59,6 +59,3 @@ One thing to note is that I look for the `button` key to determine whether or no
 ```bash
 echo '{"button":"1", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.swayblocks.pipe 
 ```
-
-Also, lowering the `:left` time for a block won't cause it to update faster because it won't touch the internal timer
-that is used.
