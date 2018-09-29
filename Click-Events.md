@@ -1,4 +1,4 @@
-When you click a block, it will execute the script defined in the `:click` property if there is any. It will also pass along the click info as the first argument to the script. You can take advantage of that to determine which action to take. For example, look at one of the packaged scripts `volctrl`.
+When you click a block, it will execute the script defined in the `:click` property if there is any. It will also pass along the click info as the first argument to the script. You can take advantage of that to determine which action to take. Finally, the block will update itself after executing the script. For example, look at one of the packaged scripts `volctrl`.
 
 ```js
 #!/bin/node
