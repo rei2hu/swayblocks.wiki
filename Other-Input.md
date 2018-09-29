@@ -60,6 +60,7 @@ It would be annoying to constantly send an entire block of json with `set` to mo
 ```bash
 echo '{"action":"setdefaultkey", "name":"~/.config/swayblocks/scripts/cmus", "key": "border", "value": "#ff0000"}' > ~/.swayblocks.pipe
 echo '{"action":"update", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.swayblocks.pipe
+sleep 1
 echo '{"action":"setdefaultkey", "name":"~/.config/swayblocks/scripts/cmus", "key": "border", "value": "#333333"}' > ~/.swayblocks.pipe
 echo '{"action":"update", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.swayblocks.pipe
 ```
