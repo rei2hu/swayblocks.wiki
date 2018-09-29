@@ -10,7 +10,7 @@ Here, we create a pipe, make swayblocks take input from it and pipe the original
 
 To keep things simple, I've decided that you should send JSON to the pipe because you'll be sharing it with like the click events. For your JSON input, there are two necessary keys, `action` and `name`.
 
-Right now, there are 4 actions: `update`, `enable`, `disable`, and `set`. Also, sending any valid JSON to the block will make the block update.
+Right now, there are 4 actions: `update`, `enable`, `disable`, `set`, and `setdefaultkey`. Note that these are all lowercase.
 
 #### Update
 Sending an `update` action to the pipe will force the block to update.
@@ -37,7 +37,8 @@ Disable will do the opposite. Do note that this just stops the block from updati
   :time => 999_999, # the interval to refresh the block,
   :left => 1, # the time until this block will be refreshed,
   :status => 1, # whether the block is updating itself or not,
-  :content => ["{}"],# the actual content of the block (list of encoded/stringified json)
+  :content => ["{}"], # the actual content of the block (list of encoded/stringified json),
+  :default => %{}, # a map of default options that will be applied to all blocks in this script
 }
 ```
 
@@ -53,9 +54,23 @@ Follow up with a `disable` action and this block won't ever show up again until 
 echo '{"action":"set", "name":"~/.config/swayblocks/scripts/brightness", "key":"click", "value":"~/some/new/click/handling/script}' > ~/.swayblocks.pipe 
 ```
 
+#### SetDefaultKey
+It would be annoying to constantly send an entire block of json with `set` to modify the defaults for a block, so I added `setdefaultkey`. This modifies one key from the [i3bar protocol](https://i3wm.org/docs/i3bar-protocol.html) and will either add or set the key to what is specified. You will need to send a `key` and `value` like in `set`. For example, we can make some blocks' borders flash red with the following lines:
+
+```bash
+echo '{"action":"setdefaultkey", "name":"~/.config/swayblocks/scripts/cmus", "key": "border", "value": "#ff0000"}' > ~/.swayblocks.pipe
+echo '{"action":"update", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.swayblocks.pipe
+echo '{"action":"setdefaultkey", "name":"~/.config/swayblocks/scripts/cmus", "key": "border", "value": "#333333"}' > ~/.swayblocks.pipe
+echo '{"action":"update", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.swayblocks.pipe
+```
+
+It's nice for click feedback or something I guess, which is the main reason I added it.
+
 #### Caveats
-One thing to note is that I look for the `button` key to determine whether or not the input is a click, so you can fake clicks by sending json with `name` and `button` keys; for example this will make the bar think the `cmus` block was left clicked.
+One thing to note is that I look for the `button` key to determine whether or not the input is a click, so you can fake clicks by sending json with `name` and `button` keys; for example this will make the bar think the `cmus` block was left clicked even though all the information that is usually in a click event is not there.
 
 ```bash
 echo '{"button":"1", "name":"~/.config/swayblocks/scripts/cmus"}' > ~/.swayblocks.pipe 
 ```
+
+Also, trying to set the leftover time won't actually work because it will not touch the internal timer.
