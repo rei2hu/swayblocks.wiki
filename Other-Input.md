@@ -10,7 +10,7 @@ Here, we create a pipe, make swayblocks take input from it and pipe the original
 
 To keep things simple, I've decided that you should send JSON to the pipe because you'll be sharing it with like the click events. For your JSON input, there are two necessary keys, `action` and `name`.
 
-Right now, there are 4 actions: `update`, `enable`, `disable`, `set`, and `setdefaultkey`. Note that these are all lowercase.
+Right now, there are 5 actions: `update`, `enable`, `disable`, `set`, and `setdefaultkey`. Note that these are all lowercase.
 
 #### Update
 Sending an `update` action to the pipe will force the block to update.
