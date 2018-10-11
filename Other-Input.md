@@ -37,15 +37,15 @@ Disable will do the opposite. Do note that this just stops the block from updati
   :time => 999_999, # the interval to refresh the block,
   :left => 1, # the time until this block will be refreshed,
   :status => 1, # whether the block is updating itself or not,
-  :content => ["{}"], # the actual content of the block (list of encoded/stringified json),
+  :content => "", # the actual content of the block (comma separated json blobs),
   :default => %{}, # a map of default options that will be applied to all blocks in this script
 }
 ```
 
-This time, you want to send a `key` and `value` along with the other 2 keys. For example, we don't want to see the brightness block anymore so we set its `:content` to `["{}"]`
+This time, you want to send a `key` and `value` along with the other 2 keys. For example, we don't want to see the brightness block anymore so we set its `:content` to `"{}"`
 
 ```bash
-echo '{"action":"set", "name":"~/.config/swayblocks/scripts/brightness", "key":"content", "value":["{}"]}' > ~/.swayblocks.pipe 
+echo '{"action":"set", "name":"~/.config/swayblocks/scripts/brightness", "key":"content", "value":"{}"}' > ~/.swayblocks.pipe 
 ```
 
 Follow up with a `disable` action and this block won't ever show up again until you `enable` it. Or maybe you want to use a different script when the block is clicked
