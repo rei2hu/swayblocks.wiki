@@ -4,6 +4,7 @@ List
 * [Current Network Usage](#current-network-usage)
 * [Free Memory](#memory-left)
 * [Fancier Brightness](#fancier-brightness)
+* [Weather](#weather)
 
 ##### Current Network Usage
 Current download/upload speeds, if you're not doing anything on the internet expect them to be 0.
@@ -47,3 +48,22 @@ fi
 echo "full_text:$BRIGHTNESS_ICON $BRIGHTNESS%"
 ```
 
+##### Weather
+The max time thing doesn't seem to terminate after 1 second all the time, so yeah. Also there's a click script to
+go along with it that can go with it, but again, potentially very slow response.
+```bash
+#!/bin/bash
+
+WEATHER_TEXT=$(curl -m 1 wttr.in/?0?Q?T 2>/dev/null | awk '/°(C|F)/ {printf a ", " $(NF-1) $(NF)} FNR==1 {a = substr($0, 16)}')   
+if [[ $WEATHER_TEXT == "" ]]; then
+        WEATHER_TEXT="couldn't fetch weather"
+fi
+echo "full_text:$WEATHER_TEXT"
+```
+```bash
+# click script
+#!/bin/bash
+
+x=`curl wttr.in/?1?Q?T 2>/dev/null | head -n -2 | awk 'FNR>5 {print}'`                                                            
+notify-send "$x"
+```
