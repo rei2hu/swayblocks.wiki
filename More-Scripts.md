@@ -4,6 +4,7 @@ List
 * [Current Network Usage](#current-network-usage)
 * [Free Memory](#memory-left)
 * [Fancier Brightness](#fancier-brightness)
+* [Fancier Volume](#fancier-volume)
 * [Weather](#weather)
 
 ##### Current Network Usage
@@ -46,6 +47,28 @@ else
 fi
 
 echo "full_text:$BRIGHTNESS_ICON $BRIGHTNESS%"
+```
+
+##### Fancier Volume
+Self explanatory
+```bash
+#!/bin/bash
+
+VOLUME=$(awk -F "[][]" '/%/ { print $2 }' <(amixer sget Master) | head -n 1)
+VOLUME=${VOLUME::-1}
+
+# check if muted
+if [[ $(amixer sget Master) == *"[off]"* ]]; then
+	VOL_ICON="🔇"
+elif [ $VOLUME -lt 30 ]; then
+	VOL_ICON="🔈"
+elif [ $VOLUME -lt 60 ]; then
+	VOL_ICON="🔉"
+else
+	VOL_ICON="🔊"
+fi
+
+echo "full_text:$VOL_ICON $VOLUME%"
 ```
 
 ##### Weather
