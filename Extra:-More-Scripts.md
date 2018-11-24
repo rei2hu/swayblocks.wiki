@@ -72,21 +72,16 @@ echo "full_text:$VOL_ICON $VOLUME%"
 ```
 
 ##### Weather
-The max time thing doesn't seem to terminate after 1 second all the time, so yeah. Also there's a click script to
-go along with it that can go with it, but again, potentially very slow response.
+This pulls weather information from wttr.in. The main problem is wttr.in is hitting a request limit so it might not work sometimes.
 ```bash
 #!/bin/bash
 
-WEATHER_TEXT=$(curl -m 1 wttr.in/?0?Q?T 2>/dev/null | awk '/°(C|F)/ {printf a ", " $(NF-1) $(NF)} FNR==1 {a = substr($0, 16)}')   
+WEATHER_TEXT=$(curl wttr.in/?0QT 2>/dev/null | awk '/°(C|F)/ {printf a ", " $(NF-1) $(NF)} FNR==1 {a = substr($0, 16)}')   
 if [[ $WEATHER_TEXT == "" ]]; then
         WEATHER_TEXT="couldn't fetch weather"
 fi
 echo "full_text:$WEATHER_TEXT"
-```
-```bash
-# click script
-#!/bin/bash
-
-x=`curl wttr.in/?1?Q?T 2>/dev/null | head -n -2 | awk 'FNR>5 {print}'`                                                            
-notify-send "$x"
+# because the script may take a while and might time out, this line will update the bar
+# when it is reached.
+echo '{"action":"refresh", "name":""}' > ~/.swayblocks.pipe
 ```
