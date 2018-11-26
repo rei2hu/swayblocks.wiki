@@ -73,7 +73,6 @@ if [[ $WEATHER_TEXT == "" ]]; then
         WEATHER_TEXT="couldn't fetch weather"
 fi
 echo "full_text:$WEATHER_TEXT"
-echo '{"action":"refresh", "name":""}' > ~/.swayblocks.pipe
 ```
 ##### Gmail
 A simple email notification thing. Is having your username and pass in the script secure? I don't know. Also you need to allow less secure apps to access your gmail. You'll get the security alert when the script is first run detailing how to do it. Really you should be using OAuth 2.0. Also I'm using it for 2 emails in this script.
