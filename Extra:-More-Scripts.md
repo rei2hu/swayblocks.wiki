@@ -7,6 +7,7 @@ List
 * [Fancier Volume](#fancier-volume)
 * [Free Memory](#free-memory)
 * [Weather](#weather)
+* [Gmail Notification](#gmail)
 * [Alternate Battery](#alternate-battery)
 * [Alternate Wifi](#alternate-wifi)
 * [Date](#date)
@@ -74,6 +75,29 @@ fi
 echo "full_text:$WEATHER_TEXT"
 echo '{"action":"refresh", "name":""}' > ~/.swayblocks.pipe
 ```
+##### Gmail
+A simple email notification thing. Is having your username and pass in the script secure? I don't know. Also you need to allow less secure apps to access your gmail. You'll get the security alert when the script is first run detailing how to do it. Really you should be using OAuth 2.0. Also I'm using it for 2 emails in this script.
+```bash
+#!/bin/bash
+email="email1@gmail.com"
+email2="email2@gmail.com"
+pass="password"
+pass2="password2"
+unread=$(curl -u "$email:$pass" --silent "https://mail.google.com/mail/feed/atom" | sed -rn 's/^.*<fullcount>([0-9]+)<\/fullcount>.*$/\1/p')
+if [ "$unread" -gt "0" ]; then
+        echo -n "full_text:📬 t$unread///"
+        echo -n "border:#AA0000///"
+fi
+echo "separator:false"
+echo "separator_block_width:0"
+unread=$(curl -u "$email2:$pass2" --silent "https://mail.google.com/mail/feed/atom" | sed -rn 's/^.*<fullcount>([0-9]+)<\/fullcount>.*$/\1/p')
+if [ "$unread" -gt "0" ]; then
+        echo -n "full_text:📬 r$unread///"
+        echo "border:#AA0000"
+else
+        echo "full_text:"
+fi
+```
 ##### Alternate Battery
 A smaller battery block that I've been using
 ```bash
@@ -107,7 +131,6 @@ BATTERY_INFO="🔋 ($BATTERY%) $REMAIN"
 echo -n "full_text:$BATTERY_INFO///"
 echo "color:$COLOR"
 ```
-
 ##### Alternate Wifi
 A smaller wifi block.
 ```bash
@@ -135,7 +158,6 @@ SIGNAL_INFO="📶 $SIGNAL_STR"
 echo -n "full_text:$SIGNAL_INFO///"
 echo "color:$SIGNAL_COLOR"
 ```
-
 ##### Time
 Simpler time block.
 ```bash
